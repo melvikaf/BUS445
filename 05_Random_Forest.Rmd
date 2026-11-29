@@ -498,6 +498,7 @@ outreach_capacity <- 0.10
 churn_rates <- c(0.15, 0.25, 0.30, 0.40)
 retention_success_rates <- c(0.15, 0.25, 0.35, 0.45)
 contact_costs <- c(2, 3, 4, 5)
+contribution_margin <- c(0.3, 0.4, 0.5)
 
 # Retention offer cost
 offer_costs <- c(0, 20, 30, 50)
@@ -548,7 +549,8 @@ scenarios <- expand.grid(
   Churn_Rate = churn_rates,
   Retention_Success_Rate = retention_success_rates,
   Contact_Cost = contact_costs,
-  Offer_Cost = offer_costs
+  Offer_Cost = offer_costs,
+  Margin = contribution_margin
 )
 
 # Customer monthly revenue
@@ -597,7 +599,8 @@ revenue_results_rf <- do.call(
       adjusted_probability[contacted] *
         scenario$Retention_Success_Rate *
         monthly_revenue[contacted] *
-        projection_months
+        projection_months *
+        scenario$Margin
     )
 
     # Total campaign cost
@@ -615,6 +618,7 @@ revenue_results_rf <- do.call(
       Retention_Success_Rate = scenario$Retention_Success_Rate,
       Contact_Cost = scenario$Contact_Cost,
       Offer_Cost = scenario$Offer_Cost,
+      Margin = scenario$Margin,
       Customers_Contacted = n_contact,
       Expected_At_Risk = expected_at_risk,
       Expected_Retained = expected_retained,
@@ -636,8 +640,17 @@ revenue_results_rf |>
   head(10)
 
 # saves the scenario dataframe as a csv
-# write.csv(revenue_results_rf, file = "revenue_scenarios/UPDATED_forest_revenue_estimates.csv", row.names = FALSE)
+# write.csv(revenue_results_rf, file = "revenue_scenarios/WITH_MARGIN_forest_revenue_estimates.csv", row.names = FALSE)
 ```
+
+```{r}
+# comparison
+no_margin_rev_rf <- read.csv('revenue_scenarios/UPDATED_forest_revenue_estimates.csv')
+no_margin_rev_rf |>
+  arrange(Churn_Rate, Retention_Success_Rate, Contact_Cost, Offer_Cost) |>
+  head(10)
+```
+
 
 
 ```{r}
