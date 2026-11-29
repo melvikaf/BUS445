@@ -515,8 +515,10 @@ revenue_results <- do.call(
     )
 
     # Total campaign cost
-    campaign_cost <- n_contact * (
-      scenario$Contact_Cost + scenario$Offer_Cost
+    campaign_cost <- (
+      n_contact * scenario$Contact_Cost
+    ) + (
+      expected_retained * scenario$Offer_Cost
     )
 
     # Net revenue
@@ -543,11 +545,11 @@ In the most obvious sense, Net Revenue is highest when Churn Rate and Retention 
 
 ```{r}
 revenue_results |>
-  arrange(desc(Net_Revenue)) |>
+  arrange(Churn_Rate, Retention_Success_Rate, Contact_Cost, Offer_Cost) |>
   head(10)
 
 # saves the scenario dataframe as a csv
-# write.csv(revenue_results, file = "revenue_scenarios/logistic_revenue_estimates.csv", row.names = FALSE)
+# write.csv(revenue_results, file = "revenue_scenarios/UPDATED_logistic_revenue_estimates.csv", row.names = FALSE)
 ```
 
 This may not be the most logical since it assumes that churn rate and retention rate is high.
