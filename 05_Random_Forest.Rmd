@@ -601,8 +601,10 @@ revenue_results_rf <- do.call(
     )
 
     # Total campaign cost
-    campaign_cost <- n_contact * (
-      scenario$Contact_Cost + scenario$Offer_Cost
+    campaign_cost <- (
+      n_contact * scenario$Contact_Cost
+    ) + (
+      expected_retained * scenario$Offer_Cost
     )
     
     # Net revenue
@@ -630,13 +632,12 @@ Similar to the logistic regression, Net Revenue is highest when churn rate and r
 
 ```{r}
 revenue_results_rf |>
-  arrange(desc(Net_Revenue)) |>
+  arrange(Churn_Rate, Retention_Success_Rate, Contact_Cost, Offer_Cost) |>
   head(10)
 
 # saves the scenario dataframe as a csv
-#write.csv(revenue_results_rf, file = "revenue_scenarios/forest_revenue_estimates.csv", row.names = FALSE)
+# write.csv(revenue_results_rf, file = "revenue_scenarios/UPDATED_forest_revenue_estimates.csv", row.names = FALSE)
 ```
-
 
 
 ```{r}
